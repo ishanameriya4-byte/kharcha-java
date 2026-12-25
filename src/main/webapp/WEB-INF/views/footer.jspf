@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+</main>
+<%
+  String[][] links = {{"/home", "🏠", "Home"}, {"/expenses", "🧾", "Expenses"}, {"/goals", "🎯", "Goals"},
+      {"/advisor", "📊", "Advisor"}, {"/investments", "📈", "Investments"}};
+  String here = (String) request.getAttribute("jakarta.servlet.forward.servlet_path");
+%>
+<% if (!"/expense".equals(here)) { %><a class="add" href="/expense" aria-label="Add expense">+</a><% } %>
+<nav>
+  <% for (String[] link : links) { %>
+  <a href="<%= link[0] %>" class="<%= link[0].equals(here) ? "on" : "" %>"><span aria-hidden="true"><%= link[1] %></span><%= link[2] %></a>
+  <% } %>
+</nav>
+</body></html>
